@@ -11,7 +11,7 @@ The skills and the install script read that file, so the kit itself has no proje
 | --- | --- |
 | `.agents/factory.json` | The project facts. Copy `factory.example.json` and fill it in. |
 | `.agents/factory/WORKFLOW.md` | The roles and the rules for all threads. `AGENTS.md` @-mentions it, so every thread reads it. |
-| `.agents/skills/orchestrating-agent-work` | The orchestrator skill, with `reference/bootstrap.md`. |
+| `.agents/skills/orchestrating-agent-work` | The orchestrator skill, with `reference/bootstrap.md` and `scripts/wait-github.sh` (with its test). The script stays executable. |
 | `.agents/skills/implementing-issues` | The author skill. |
 | `.agents/skills/investigating-issues` | The investigator skill. |
 | `.agents/skills/reviewing-pull-requests` | The reviewer skill, with the smell baseline and `scripts/set-status.sh`. |
@@ -24,6 +24,8 @@ The skills and the install script read that file, so the kit itself has no proje
 
 Amp loads project skills from `.agents/skills/` in every thread on the repo.
 A project skill masks a personal or workspace skill with the same name, so the repo's copy wins.
+The skills also have an optional HD path, for an orchestrator that runs as a Claude Code session with the holographic-donkey (HD) MCP tools, and for HD threads that cannot send messages to other threads.
+A project that does not run on HD ignores the HD path.
 
 On GitHub, the script makes or updates these settings:
 
@@ -57,6 +59,7 @@ The script is safe to run again. It keeps files that are the same, and it update
 | `repo` | `owner/name` of the GitHub repo. |
 | `defaultBranch` | The branch the ruleset, the review gate, and the deploy gate use. |
 | `decider.name`, `decider.github` | The person who decides specs, priorities, CI and deploy reviews, and deploys. The skills call this person "the user". |
+| `decider.bots` | The GitHub bot accounts that act for the decider. The orchestrator treats their issues as the decider's issues, not as outside issues. Leave it empty for none. |
 | `writingStyle` | The style for replies, briefs, issues, and reviews. Leave empty for none. |
 | `checkCommand` | The command that authors and reviewers run before a pull request. |
 | `requiredChecks` | The CI job names that the ruleset requires, in addition to `review/agent`. |
