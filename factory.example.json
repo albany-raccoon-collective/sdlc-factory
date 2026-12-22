@@ -3,7 +3,8 @@
   "defaultBranch": "main",
   "decider": {
     "name": "Alex",
-    "github": "alex-github-login"
+    "github": "alex-github-login",
+    "bots": ["example-app[bot]"]
   },
   "writingStyle": "ASD-STE100 Simplified Technical English",
   "checkCommand": "npm test",
